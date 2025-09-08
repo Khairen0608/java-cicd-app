@@ -1,0 +1,32 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main', url: 'https://github.com/Khairen0608/java-cicd-app.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh './gradlew clean build'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh './gradlew test'
+            }
+        }
+
+        stage('Docker Build & Run') {
+            steps {
+                script {
+                    docker.build("java-cicd-app:latest")
+                    sh 'docker run --rm java-cicd-app:latest'
+                }
+            }
+        }
+    }
+}
